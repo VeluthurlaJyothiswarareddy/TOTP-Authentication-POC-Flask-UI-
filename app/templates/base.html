@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+  <div class="mx-auto flex min-h-screen max-w-lg flex-col px-4 py-10">
+    <header class="mb-8 text-center">
+      <p class="text-xs uppercase tracking-[0.2em] text-emerald-400/90">{{ app_name }}</p>
+      <h1 class="mt-2 text-2xl font-semibold text-white">{% block heading %}{% endblock %}</h1>
+      <p class="mt-2 text-sm text-slate-400">{% block subheading %}{% endblock %}</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div
+          class="mb-6 rounded-lg border px-4 py-3 text-sm
+          {% if category == 'success' %}border-emerald-500/40 bg-emerald-500/10 text-emerald-200
+          {% elif category == 'error' %}border-rose-500/40 bg-rose-500/10 text-rose-200
+          {% else %}border-sky-500/40 bg-sky-500/10 text-sky-100{% endif %}">
+          {{ message }}
+        </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <main class="flex-1">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-10 text-center text-xs text-slate-500">
+      Session-based MFA demo · TOTP + Fernet at rest · Flask UI
+    </footer>
+  </div>
+</body>
+</html>

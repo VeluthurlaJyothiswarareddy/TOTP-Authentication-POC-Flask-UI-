@@ -1,0 +1,4 @@
+# Install from project root (parent of `app/`):
+#   pip install -r app/requirements.txt
+# Equivalent to: pip install -r requirements.txt
+-r ../requirements.txt

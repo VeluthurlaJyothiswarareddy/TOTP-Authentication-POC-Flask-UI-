@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · {{ app_name }}{% endblock %}
+{% block heading %}Welcome, {{ user.username }}{% endblock %}
+{% block subheading %}Manage two-factor authentication for your account.{% endblock %}
+{% block content %}
+<div class="space-y-6 rounded-xl border border-slate-800 bg-slate-900/60 p-6 shadow-xl">
+  <dl class="grid gap-3 text-sm">
+    <div class="flex justify-between gap-4 rounded-lg bg-slate-950/60 px-3 py-2">
+      <dt class="text-slate-400">Email</dt>
+      <dd class="truncate text-slate-100">{{ user.email }}</dd>
+    </div>
+    <div class="flex justify-between gap-4 rounded-lg bg-slate-950/60 px-3 py-2">
+      <dt class="text-slate-400">Two-factor authentication</dt>
+      <dd>
+        {% if user.is_2fa_enabled %}
+        <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-300">Enabled</span>
+        {% else %}
+        <span class="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-200">Disabled</span>
+        {% endif %}
+      </dd>
+    </div>
+  </dl>
+
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    {% if not user.is_2fa_enabled %}
+    <a href="{{ url_for('two_factor.enable_2fa') }}"
+      class="inline-flex justify-center rounded-md bg-emerald-500 px-4 py-2 text-sm font-medium text-emerald-950 hover:bg-emerald-400">
+      Enable 2FA
+    </a>
+    {% else %}
+    <p class="text-sm text-slate-400">2FA is active. Your TOTP secret stays encrypted in the database.</p>
+    {% endif %}
+    <a href="{{ url_for('auth.logout') }}"
+      class="inline-flex justify-center rounded-md border border-slate-600 px-4 py-2 text-sm text-slate-200 hover:border-slate-400">
+      Logout
+    </a>
+  </div>
+</div>
+{% endblock %}

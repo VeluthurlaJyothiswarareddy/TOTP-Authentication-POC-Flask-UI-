@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Verify login · {{ app_name }}{% endblock %}
+{% block heading %}Two-factor check{% endblock %}
+{% block subheading %}Hello {{ username }} — enter the code from your authenticator app.{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('auth.verify_login_otp_submit') }}" class="space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-6 shadow-xl">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+  <div>
+    <label class="mb-1 block text-sm text-slate-300" for="otp">6-digit code</label>
+    <input id="otp" name="otp" inputmode="numeric" pattern="[0-9]*" maxlength="6" required autocomplete="one-time-code"
+      class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-center font-mono text-lg tracking-[0.3em] outline-none ring-emerald-500/40 focus:ring-2" />
+  </div>
+  <button type="submit"
+    class="w-full rounded-md bg-emerald-500 px-3 py-2 text-sm font-medium text-emerald-950 hover:bg-emerald-400">
+    Verify &amp; sign in
+  </button>
+  <p class="text-center text-sm text-slate-400">
+    Wrong account?
+    <a href="{{ url_for('auth.login') }}" class="text-emerald-400 hover:underline">Start over</a>
+  </p>
+</form>
+{% endblock %}
